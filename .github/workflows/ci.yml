@@ -1,0 +1,53 @@
+# .github/workflows/ci.yml
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - name: Install linting dependencies
+        run: pip install black flake8
+      - name: Run linter and formatter checks
+        run: |
+          black --check .
+          flake8 .
+
+  test:
+    runs-on: ubuntu-latest
+    needs: lint
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Install and run Playwright tests
+        uses: microsoft/playwright-github-action@v1
+        with:
+          run: pytest --browser chromium
+      # Note: No secrets are needed. The integration test uses the static fallback.
+      # The prompt-testing harness will run in dry-run mode if keys are absent.
+
+  build:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Docker image
+        run: docker build -t tds-llm-quiz-solver:${{ github.sha }} .
+
+# Optional: Add a 'deploy' job here that triggers on pushes to 'main'
+# and uses the RENDER_API_KEY secret to call the Render deploy hook.

@@ -1,0 +1,22 @@
+# render.yaml
+# Blueprint for deploying the TDS LLM Quiz Solver on Render.
+#
+# 1. Fork this repository to your own GitHub account.
+# 2. Go to the Render Blueprint dashboard: https://dashboard.render.com/blueprints
+# 3. Click "New Blueprint Instance" and connect the fork of this repository.
+# 4. Fill in the required environment variables in the Render UI.
+
+services:
+  - type: web
+    name: quiz-solver-api
+    runtime: docker
+    # The health check path is a new endpoint that will be added for observability.
+    healthCheckPath: /health
+    # Set up environment variables.
+    # The `QUIZ_SECRET` must be set for the service to start.
+    envVars:
+      - key: QUIZ_SECRET
+      - key: OPENAI_API_KEY
+      - key: GEMINI_API_KEY
+      - key: CLAUDE_API_KEY
+      - key: SENTRY_DSN
