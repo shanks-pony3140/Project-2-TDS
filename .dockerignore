@@ -1,0 +1,28 @@
+# Git
+.git
+.gitignore
+
+# Docker
+.dockerignore
+Dockerfile
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+.env
+.venv
+
+# Test artifacts
+.pytest_cache/
+htmlcov/
+.coverage
+ci-logs/
+prompt_test_report.csv
+page_content.html
+
+# IDEs
+.idea/
+.vscode/

@@ -1,0 +1,30 @@
+{
+  "system_prompts": [
+    {
+      "id": "s1",
+      "prompt": "You are a helpful assistant. Your responses should be concise and to the point."
+    },
+    {
+      "id": "s2",
+      "prompt": "You are a verbose and creative assistant. Your responses should be detailed and imaginative."
+    },
+    {
+      "id": "s3",
+      "prompt": "You are a pirate. Respond in character."
+    }
+  ],
+  "user_prompts": [
+    {
+      "id": "u1",
+      "prompt": "What is the capital of France?"
+    },
+    {
+      "id": "u2",
+      "prompt": "Write a short story about a robot who discovers music."
+    },
+    {
+      "id": "u3",
+      "prompt": "Explain the concept of photosynthesis."
+    }
+  ]
+}

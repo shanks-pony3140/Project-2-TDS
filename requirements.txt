@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+playwright
+httpx
+pdfplumber
+pandas
+python-dotenv
+lxml
+pytest
+pytest-asyncio
+black
+flake8
+openai
