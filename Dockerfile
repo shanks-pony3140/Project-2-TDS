@@ -2,8 +2,8 @@
 FROM python:3.11-slim
 
 # Set environment variables for Render compatibility
-ENV PYTHONUNBUFFERED 1
-ENV PORT 8000
+ENV PYTHONUNBUFFERED=1
+ENV PORT=8000
 
 # Set the working directory
 WORKDIR /app
@@ -22,4 +22,5 @@ COPY . .
 EXPOSE $PORT
 
 # Set the command to run the application, using the PORT env var
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "$PORT"]
+# Use the "shell" form of CMD to allow for environment variable expansion
+CMD uvicorn main:app --host 0.0.0.0 --port $PORT

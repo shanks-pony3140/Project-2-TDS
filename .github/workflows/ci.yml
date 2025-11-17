@@ -37,9 +37,11 @@ jobs:
       - name: Install and run Playwright tests
         uses: microsoft/playwright-github-action@v1
         with:
-          run: pytest --browser chromium
-      # Note: No secrets are needed. The integration test uses the static fallback.
-      # The prompt-testing harness will run in dry-run mode if keys are absent.
+          install: chromium
+          run: pytest -v
+        env:
+          QUIZ_SECRET: testsecret
+          SOLVER_DEBUG_DIR: /tmp/solver_debug
 
   build:
     runs-on: ubuntu-latest
@@ -48,6 +50,3 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build Docker image
         run: docker build -t tds-llm-quiz-solver:${{ github.sha }} .
-
-# Optional: Add a 'deploy' job here that triggers on pushes to 'main'
-# and uses the RENDER_API_KEY secret to call the Render deploy hook.

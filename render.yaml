@@ -20,3 +20,5 @@ services:
       - key: GEMINI_API_KEY
       - key: CLAUDE_API_KEY
       - key: SENTRY_DSN
+      - key: SOLVER_DEBUG_DIR
+      - key: PORT
